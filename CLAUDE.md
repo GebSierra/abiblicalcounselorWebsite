@@ -32,7 +32,8 @@ Images: `logo.svg` (the navy "Biblical Counseling" logo), `LogoLou.png`, `LouSel
 
 ### Look and feel: keep it consistent
 - Fonts: **Cormorant Garamond** for headings, **Lato** for body text.
-- Colors: cream background, dark brown hero bands, navy footer (`#0F2044`), muted gold accents. Use the CSS variables already in each page (`--cream`, `--dark`, `--navy`, `--accent`, `--accent-light`, etc.). Don't invent new colors.
+- Colors (from the logo's navy and Lou's burgundy): paper background `#F7F3EC`, ink text `#2B2824`, secondary text `#6B5E52`, navy `#1F2F4A` for buttons, the Scripture band and the footer, burgundy `#7A2E2A` for links, lines `#D9CFC0`, soft panels `#EFE8DC`. `palette.css` applies these to the inner pages. Don't invent new colors.
+- The Home page (`index.html`) is self-contained, with its styles written on each element; edit text there in place.
 - Keep it calm, simple and minimal. **No** decorative colored bars, card shadows, gradients, emoji or flashy effects. Geb has asked for this specifically.
 - The menu and footer links are repeated on every page. If you add or rename a page, update the menu **and** the footer on **every** page, including the post template and existing posts.
 - Text should stay large and easy to read; many visitors are older.
