@@ -46,8 +46,8 @@ Lou will usually paste or dictate the text. Then:
 3. Add an entry at the **top** of the list in `blog.html` (newest first) with the date, title, a one or two sentence summary, and a "Read more →" link to the new post. Post links on `blog.html` open in the same tab, so leave out `target="_blank"`.
 4. Show him a summary and ask before publishing.
 
-### Replacing an old post that links to the old Weebly site
-Several entries on `blog.html` still link to the old site (abiblicalcounselor.com/blog/...). When Lou provides the full text of one of **his own** posts, create its page under `posts/` as above and change the entry's links to point to it. Posts by other authors (e.g. the Crosswalk article, Pastor Cozzi's article) should stay as links to the original.
+### The original blog posts
+All five posts from the old site (2017) now have their own pages under `posts/`. "Forgiveness" is a study by Pastor Luciano Cozzi, PhD, credited at the top and bottom of the page. If Lou wants to share someone else's writing in the future, post it only with credit to the author, and check with him that he has their permission; otherwise post a short introduction and a link.
 
 ### Editing text on a page
 Find the text and change only that. Keep the surrounding layout as it is.

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forgiveness — Biblical Counseling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --dark: #1C1410;
+      --navy: #0F2044;
+      --mid: #4A3F35;
+      --muted: #8A7E74;
+      --rule: #DDD8D0;
+      --accent: #6B4E2A;
+      --accent-light: #C9A87A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--dark); font-weight: 300; font-size: 17px; }
+
+    header { background: var(--warm-white); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 20px 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .site-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 400; color: var(--dark); letter-spacing: 0.02em; line-height: 1.15; text-align: center; text-decoration: none; display: block; }
+    nav { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    nav a { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    nav a:hover, nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .page-hero { background: var(--dark); padding: 56px 24px; text-align: center; }
+    .page-hero .eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 14px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: #F5EAD9; line-height: 1.2; }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+
+    .bio-section { background: var(--warm-white); padding: 72px 24px; border-bottom: 1px solid var(--rule); }
+    .bio-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start; }
+    .bio-photo { position: relative; }
+    .bio-photo img { width: 100%; display: block; border-radius: 2px; filter: saturate(0.9); }
+    .bio-photo::before { content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px; border: 1px solid var(--accent-light); border-radius: 2px; opacity: 0.5; pointer-events: none; }
+    .bio-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--dark); margin-bottom: 6px; }
+    .bio-text .title-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; display: block; }
+    .bio-text p { font-size: 17px; line-height: 1.85; color: var(--mid); font-weight: 300; margin-bottom: 16px; }
+    .bio-quote { margin: 28px 0; padding: 18px 20px; border-left: 2px solid var(--accent-light); }
+    .bio-quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--dark); line-height: 1.5; margin-bottom: 8px; }
+    .bio-quote cite { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+    .credentials { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .credential { font-size: 14px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--accent-light); line-height: 1.5; }
+
+    .faq-section { background: var(--cream); padding: 72px 24px; }
+    .faq-inner { max-width: 680px; margin: 0 auto; }
+    .faq-inner .eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 700; }
+    .faq-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--dark); margin-bottom: 48px; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item { border-top: 1px solid var(--rule); padding: 28px 0; }
+    .faq-item:last-child { border-bottom: 1px solid var(--rule); }
+    .faq-item h3 { font-size: 13px; letter-spacing: 0.08em; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .faq-item p { font-size: 17px; line-height: 1.85; color: var(--mid); font-weight: 300; }
+    .faq-item a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-light); }
+    .faq-item a:hover { border-color: var(--accent); }
+
+    .cta-section { background: var(--dark); padding: 64px 24px; text-align: center; }
+    .cta-section p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: rgba(245,234,217,0.85); margin-bottom: 28px; }
+    .btn-outline { display: inline-block; padding: 13px 36px; border: 1px solid var(--accent-light); color: var(--accent-light); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; font-weight: 400; transition: background 0.2s, color 0.2s; }
+    .btn-outline:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .intro-section { background: var(--warm-white); padding: 72px 24px; border-bottom: 1px solid var(--rule); }
+    .intro-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+    .intro-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; margin-bottom: 20px; }
+    .intro-inner p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 16px; }
+    .intro-logo img { width: 100%; max-width: 300px; display: block; margin: 0 auto; box-shadow: 0 10px 30px rgba(15,32,68,0.18); }
+    @media (max-width: 640px) { .intro-inner { grid-template-columns: 1fr; gap: 36px; } .intro-logo { order: -1; } }
+
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 24px; text-align: center; }
+    .footer-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: rgba(255,255,255,0.85); font-weight: 400; margin-bottom: 16px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent-light); }
+    .footer-rule { width: 40px; height: 1px; background: rgba(255,255,255,0.15); margin: 0 auto 20px; }
+    footer small { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.06em; }
+
+    @media (max-width: 640px) {
+      .site-title { font-size: 30px; }
+      .page-hero h1 { font-size: 30px; }
+      .bio-inner { grid-template-columns: 1fr; gap: 36px; }
+      .bio-photo { order: -1; }
+      .bio-photo::before { display: none; }
+    }
+      .article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+    .article time { font-size: 14px; color: var(--muted); }
+    .article h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 400; margin: 4px 0 28px; line-height: 1.2; }
+    .article p { font-size: 18px; line-height: 1.9; color: var(--mid); margin-bottom: 20px; }
+    .article .back { display: inline-block; margin-top: 24px; font-size: 15px; color: var(--accent); text-decoration: none; }
+    .article h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--dark); margin: 40px 0 14px; }
+    .article h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 28px 0 10px; }
+    .article .byline { font-size: 15px; color: var(--muted); margin: -16px 0 28px; }
+    .article blockquote { margin: 8px 0 24px; padding-left: 20px; border-left: 1px solid var(--accent-light); }
+    .article blockquote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.6; color: var(--dark); }
+    .article ul { margin: 0 0 20px 22px; }
+    .article li { font-size: 18px; line-height: 1.8; color: var(--mid); margin-bottom: 6px; }
+    .article .note { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .article a { color: var(--accent); }
+    .posts { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+    .post { padding: 40px 0; border-bottom: 1px solid var(--rule); }
+    .post:first-child { padding-top: 0; }
+    .post:last-child { border-bottom: none; }
+    .post time { font-size: 14px; color: var(--muted); }
+    .post h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; margin: 4px 0 12px; line-height: 1.2; }
+    .post h2 a { color: var(--dark); text-decoration: none; }
+    .post h2 a:hover { color: var(--accent); }
+    .post p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 14px; }
+    .post a.more { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .post a.more:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="../index.html" class="site-title">Biblical<br>Counseling</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../blog.html" class="active">Blog</a>
+        <a href="../recommended-resources.html">Recommended Resources</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+    <time>June 5, 2017</time>
+    <h1>Forgiveness</h1>
+    <p class="byline">A study by Pastor Luciano Cozzi, PhD</p>
+
+    <p class="note">Note: Unless otherwise indicated, all Scripture citations are taken from the New American Standard Bible®, Copyright © 1960, 1962, 1963, 1968, 1971, 1972, 1973, 1975, 1977, 1995 by The Lockman Foundation. Used by permission. www.Lockman.org.</p>
+    <p>Perhaps the best way to start our study on forgiveness is to pause and think; yes, even before we begin. Let&rsquo;s think together. Can any one of us claim to be sinless, having never done anything wrong? (Romans 3:9-18) Indeed, we are all sinners, and we have all rebelled against God in one way or another. Now, what are the consequences of our sins? (Romans 6:21-23, especially the first part of v. 23.)</p>
+    <p>In our sins, we have no hope. We are doomed. Yet, despite our rebellion, while we are still His enemies, God gives us hope. Let&rsquo;s read it together in Galatians 1:4, “[Jesus] gave Himself for our sins, that He might deliver us out of this present evil age, according to the will of our God and Father,” and in Romans 5:8-10, “But God demonstrates His own love toward us, in that while we were yet sinners, Christ died for us. Much more then, having now been justified by His blood, we shall be saved from the wrath of God through Him. For if while we were enemies, we were reconciled to God through the death of His Son, much more, having been reconciled, we shall be saved by His life.” (NASB)</p>
+    <p>Let&rsquo;s take a moment and really think about this. Jesus is the Logos of John 1:1, the one who created all things, and without whom none of the things that were created was ever made. He was God in the flesh, the owner of all and Lord of all, the Almighty, the Righteous One, in Whom there is no sin. He gave His life for us, so we can be forgiven for our sins. More than that: He made Himself sin for us, so that "we might become the righteousness of God in Him." (2 Cor 5:21) He had all the power in the universe, for He created it all, and yet He allowed some people to raise their hand against Him to scourge Him and then to nail Him to a cross so He could experience death in our place. While on the cross, overwhelmed by agonizing pain, struggling between the excruciating pain and the need to breathe, He gathered all His strength, pulled up His body against the nails and said, “Father, forgive them; for they do not know what they are doing.” (Luke 23:33-34)</p>
+    <p>What an amazing grace! What an awesome and moving love! In all His greatness and glory God loved us so much that He was willing to subject Himself to such agony and pain and suffer for each one of us individually! How moving to realize the power of His will in all this. In His amazing love and grace, we find forgiveness, comfort and help. It is a forgiveness we gladly accept, that transforms us from the heart because it is so immense. Oh, how willing we are to accept this demonstration of His love. But then His words shake us and challenge us, for He inspired the apostle Peter to write,</p>
+    <blockquote><p>For you have been called for this purpose, since Christ also suffered for you, leaving you an example for you to follow in His steps, who committed no sin, nor was any deceit found in His mouth; and while being reviled, He did not revile in return; while suffering, He uttered no threats, but kept entrusting Himself to Him who judges righteously; and He Himself bore our sins in His body on the cross, that we might die to sin and live to righteousness; for by His wounds you were healed. (1 Peter 2:21-24)</p></blockquote>
+    <p>Yes, He left an example for us so that we could follow in His footsteps. And yes, that means that we should be willing to forgive others even when it hurts us, just as He did.</p>
+    <p>In Matthew 6:14-15, Jesus gives us a startling warning as He says, "For if you forgive men for their transgressions, your heavenly Father will also forgive you. But if you do not forgive men, then your Father will not forgive your transgressions.” Jesus stated it very clearly. If we refuse to forgive others, He will also refuse to forgive us. This does not mean that we can earn our forgiveness by our own actions by forgiving others. What it means is that we must realize that we are all equally sinners in need of His forgiveness. The parable of the unforgiving debtor in Matthew 18:21-35 explains this very well. The principle is also clearly expressed in Ephesians 4:32. As Christ has forgiven us, so we should also forgive one another. We should take some time and seriously think about all this to fully grasp its implications.</p>
+    <p>Forgiveness never comes easy. After all, if it were, then we probably wouldn&rsquo;t have anything to forgive. It was not easy for Jesus, and it is not easy for us. Yet, contrary to what at times we are tempted to think, we can forgive. Let me share two examples: one is from Scripture, the other from a real event in modern days.</p>
+    <h2>The example of Stephen</h2>
+    <p>Stephen was one of the seven deacons who had been charged with the distribution of food to the widows of the early church, and a preacher who testified before the Hebrews that Jesus was the Messiah they had been waiting for. He was a powerful speaker, and having been confronted in the Temple by those antagonistic to Christianity, Stephen responded clearly and convincingly. Accused of heresy, Stephen offered a testimony for his faith, aware that his words would lead to his condemnation to death. Before Stephen was stoned, his clothes were placed at the feet of a young man named Saul of Tarsus, a gesture indicating a leading role in the accusation of Stephen. Then, while he was still speaking, the Jews began casting stones and rocks at him. Aware of the forgiveness he himself had received from the Lord, and of the suffering Jesus had been willing to endure for him, Stephen understood the need for young Saul and the other Jews to be forgiven. His last words resembled very closely the words of Jesus on the cross, and must have left a deep, profound impression in the heart of Saul. You can read them in Acts 7:60, “And falling on his knees, he cried out with a loud voice, &rsquo;Lord, do not hold this sin against them!&rsquo; And having said this, he fell asleep [died].”</p>
+    <p>This first example leaves us with important questions about our faith and our appreciation for the sacrifice of Jesus for our forgiveness. How far are we willing to go for Jesus? Are we willing to forgive those who abuse us and take our life unjustly as Stephen did? Can we forgive as he did? The answer is yes. He was human, just like we are. He had his own shortcomings and strengths, just like us all. But he was also deeply, profoundly affected by the truth of the sacrifice of Jesus. Led by the Spirit of God, he was able to follow His example and to forgive even his enemies. We can do that, too. If God instructs us to forgive – and He does – then it means that we can forgive, and that He will provide for us the ability to do just that.</p>
+    <h2>A modern-day example</h2>
+    <p>In June 1973, Marietta, a homemaker from Detroit and her husband Bill, took their five children to Three Forks, Montana for a vacation. During their last night at that camp, in the middle of the night, Susy, their little 7 year old daughter, was abducted from her tent.</p>
+    <p>Marietta&rsquo;s initial numbness and denial were soon replaced by the realization that something really terrible had happened. Desperation ensued and while the days were filled with a sense of helplessness, the nights for Marietta became filled with anguish and nightmares about Susy&rsquo;s pain and fear. As the days went by, Marietta became more and more affected, to the point when all she could feel was profound anger and hatred against the kidnapper. One night, after a long struggle between her rage and hatred and her religious faith, Marietta realized that her resentment would eventually destroy her and her family. Drawing strength from her faith, she reached a decision and made a commitment to “work toward an attitude of forgiveness,” as she later stated. She did, and began to also pray for the kidnapper. After five weeks of fruitless searches, Marietta and her family had nothing left to do besides going home.</p>
+    <p>On the first anniversary of Susy&rsquo;s disappearance, at the same time of the night, Marietta received a disturbing call from the kidnapper. He introduced himself as the one who had taken Susy away from her family, and began almost toying with Marietta about the whole event. While on the phone, Marietta managed to remain calm and in control, and was able to keep the kidnapper talking for over an hour. Early in the conversation, Marietta asked him, “What can we do to help you?” and told the man on the other end of the line that she had been praying for him since the day he took her daughter.</p>
+    <p>The man was later identified as 25 year old David Mayerhoffer. However, the FBI did not have sufficient evidence to incriminate him. They believed that only one thing could resolve the case: a strong female confronting him with his crime. So, the FBI asked Marietta if she was willing to go to Montana to confront him. I can hardly imagine what it must have been like for her to go to confront in person, face to face, the very man who had kidnapped her daughter. Marietta agreed and did so. Although in the conversation David did not incriminate himself, he was now shaken and scared. Not too long after their encounter, David made another call to Marietta in the attempt to divert the investigation, and told Marietta that she would never see her daughter alive again. He was eventually arrested, and shortly after he confessed each crime he had committed, showing no apparent emotion. After his confession, David committed suicide in his prison cell.</p>
+    <p>Although David had abducted, abused and murdered her daughter, and had even tormented her with those phone calls, Marietta was still able to forgive him. How could that be? During an interview, Marietta stated, “It is not that forgiveness means condoning what happened. I will never condone what happened to my little girl. And it doesn&rsquo;t mean that I forget it, because I can never forget what happened to my little girl. It is precisely in fact that you can&rsquo;t forget that you have to forgive so that it doesn&rsquo;t do you in.”  Marietta forgave David, but did not do so blindly. She did it fully aware of what David had done. She did not just forgive, she also reached out to his mother Eleanore, went to his grave to bring flowers there together with Eleanore and provided comfort to her in her grief. According to Eleanore, at a time when nobody wanted to talk about her son and what he had done, Marietta was the only one that had reached out to her. Marietta later explained her reasoning in the course of the same interview: “Together we were able to grieve as mothers who had lost their children. I hoped that it would help her to know that I had forgiven [her son], and that I understood how sick he was.”</p>
+    <p>The interview concluded with a comment from Marietta that really made me think, “Forgiveness is hard work, and a lot of times people think that forgiveness is for wimps. I would say then that they haven&rsquo;t tried, because I know how difficult it is. But it&rsquo;s worth it, and it means being able to move on with your life, and it means being set free of the past.” Through her tragedy, Marietta had learned the true meaning of forgiveness, and what Jesus meant when He told us to love even our enemy.</p>
+    <h2>What is forgiveness anyway?</h2>
+    <p>Many find it difficult to forgive because they don&rsquo;t quite understand what forgiveness really is. The moving example of Marietta already dispels some of the most common misconceptions about forgiveness. We learn that forgiving does not mean to condone or excuse an evil. Doing so could lead to a distortion of the truth. It is not forgetting, either, for that would have been unnatural. How could Marietta ever forget her own daughter and what happened to her? Lastly, forgiveness is not just an emotion. When Marietta made a commitment to forgive the kidnapper of her daughter, her feelings were very hostile toward him. When Stephen asked God to forgive those who were killing him, he was not experiencing a warm, fuzzy feeling about them.</p>
+    <p>So then, what is forgiveness? Jay Adams and others have pointed out that forgiveness is a decision, much like the decision Marietta made, and a covenant which hinges on four promises:</p>
+    <ul>
+      <li>The promise not to continue to think about the offense in a recriminatory manner or in resentment.</li>
+      <li>The promise not to bring up the matter again against the offender as in a vengeful attitude.</li>
+      <li>The promise not to talk to others about the offense in an accusatory or resentful way.</li>
+      <li>The commitment not to let the offense stand in the way of the relationship.</li>
+    </ul>
+    <p>It is essentially a refusal to give in to the temptation to respond to evil with evil, to take upon ourselves the right to avenge a wrong suffered (see also Deut 32:35; Rom 12:14-20).</p>
+    <p>Another reason for the inability of many to forgive is that often we place very strict expectations as conditions for our forgiveness. In one way or another, we expect the offender to earn his own forgiveness before we can extend it. Let&rsquo;s reason for a moment, however. What if God had such expectations of us? Could we ever be forgiven? Of course the answer is no.</p>
+    <p>Scripture reminds us that we should never take it upon ourselves to exercise revenge (Romans 12:19). Rather, we should be kind to one another, tender-hearted and forgiving (Ephesians 4:32). This means that forgiveness is not just an option for us, but it is our Christian duty. It starts in our thought processes (Phil. 4:8), and then it affects our words (Rom. 12:14) and actions (Rom. 12:20). In ultimate analysis, forgiveness is a decision we take and implement, a covenant motivated by the love of God and the example of Jesus and accompanied by thoughts, words and actions that are consistent with such a decision.</p>
+    <h2>What about my feelings?</h2>
+    <p>Some at this point tend to think that because their feelings are not "in line" with such a decision, they are unable or incapable of forgiving. Others feel that doing so without first experiencing the emotion of forgiveness is hypocritical and insincere. Yet, if you stop and think about it, it is easy to realize that doing what is right, even when we don&rsquo;t feel like it at the moment, is not hypocrisy. If I have to get to work today to feed my family, but don&rsquo;t feel like it, it is not hypocritical for me to go to work anyway. It is just the right thing to do. Of course, it would be hypocritical if I were to pretend that I really enjoyed going to work that day. Chances are that after a while I really won&rsquo;t mind being at work, even though at first I didn&rsquo;t "feel like it."  Similarly, none of us "feels" like forgiving someone who has deeply hurt us. We don&rsquo;t have wonderful feelings at that moment: we hurt, and that&rsquo;s just the way it is.</p>
+    <p>Something wonderful happens when we stop feeding into the pain by an unforgiving attitude that keeps churning within us, and we cease to relive the painful experience and keep it alive in our memory. It is much like a wound that needs to heal. If we keep opening it up and keep it "alive" (like we do when we refuse to forgive) chances are that it will not heal, but will probably infect and worsen. On the other hand, if we take the dirt out (most often a painful but necessary procedure, just like forgiveness) and then cover it up with a clean dressing, the wound will heal sooner, better, and we will eventually experience relief.</p>
+    <p>Forgiveness does not have to depend on feelings, but it will change the way we see things and experience them emotionally as well. It will never take away all the pain, perhaps, but it will take away the infecting elements of resentment, hatred, bitterness, and vengeance, and will make it all bearable.</p>
+    <h2>For further study</h2>
+    <ul>
+      <li>Jesus set an example of forgiveness for us to follow: Luke 23:34; 1 Peter 2:21.</li>
+      <li>It is commanded: Mark 11:25; Romans 12:9</li>
+      <li>It should be extended without limits: Matthew 18:22; Luke 17:4</li>
+      <li>It is a quality of believers: Psalm 7:4; Proverbs 19:11</li>
+    </ul>
+    <h3>Reasons for extending forgiveness</h3>
+    <ul>
+      <li>The mercy of God: Luke 6:36</li>
+      <li>Our own need for forgiveness: Mark 11:25</li>
+      <li>God has extended great forgiveness to us, how can we not extend a little of it to others? Ephesians 4:32; Colossians 3:13</li>
+    </ul>
+    <h3>Should be accompanied by</h3>
+    <ul>
+      <li>Forbearance: Colossians 3:13</li>
+      <li>Kindness: Genesis 45:5-11; Romans 12:20</li>
+      <li>Blessing and prayer: Matthew 5:44</li>
+      <li>Promises for: Matthew 6:14; Luke 6:37</li>
+      <li>Must be extended in order for it to be received: Matthew 6:15; James 2:13</li>
+      <li>Illustrated in Jesus&rsquo; parables: Matthew 18:23-35</li>
+    </ul>
+    <h3>Exemplified in the lives of</h3>
+    <ul>
+      <li>Joseph: Genesis 50:20-21</li>
+      <li>David: 1 Samuel 24:7; 2 Samuel 18:5; 19:23</li>
+      <li>Solomon: 1 Kings 1:53</li>
+      <li>Stephen: Acts 7:60</li>
+      <li>Paul: 2 Timothy 4:16</li>
+    </ul>
+    <p><em>Pastor Luciano Cozzi, PhD, is senior pastor at <a href="http://gfcri.org/" target="_blank" rel="noopener">Family Church of Rhode Island</a>.</em></p>
+
+    <a class="back" href="../blog.html">&larr; Back to all posts</a>
+  </main>
+
+  <section class="cta-section">
+    <p>"God promises to help and bless those who follow His instructions in the Bible."</p>
+    <a href="../contact.html" class="btn-outline">Get in Touch</a>
+  </section>
+
+  <footer>
+    <div class="footer-title">Biblical Counseling</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../recommended-resources.html">Resources</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="footer-rule"></div>
+    <small>&copy; 2026 Lou Samaritano &mdash; All rights reserved</small>
+  </footer>
+
+</body>
+</html>
