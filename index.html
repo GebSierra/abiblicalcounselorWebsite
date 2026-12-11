@@ -87,7 +87,7 @@
     .hero {
       position: relative;
       width: 100%;
-      height: 420px;
+      height: 340px;
       overflow: hidden;
     }
 
@@ -118,12 +118,13 @@
     }
 
     .section-hope h2 {
-      font-family: 'Lato', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.2;
+      max-width: 640px;
+      margin-left: auto; margin-right: auto;
+      color: #2a2420;
       margin-bottom: 28px;
     }
 
@@ -144,8 +145,9 @@
     .section-hope .verse-ref {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 16px;
-      color: var(--accent-light);
+      font-size: 20px;
+      color: #8a6a3a;
+      margin: -12px 0 36px;
     }
 
     .btn-outline {
@@ -364,24 +366,30 @@
     @media (max-width: 640px) {
       .site-title { font-size: 30px; }
       nav { gap: 18px; flex-wrap: wrap; justify-content: center; }
-      .hero { height: 280px; }
+      .hero { height: 200px; }
+      .section-hope h2 { font-size: 30px; }
       .tiles { grid-template-columns: 1fr; }
       .tile { height: 160px; }
       .about-inner { grid-template-columns: 1fr; gap: 36px; }
       .about-photo { order: -1; }
       .about-photo::before { display: none; }
     }
+      .btn-call { display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #2a1d14; color: #FAF3E6; text-decoration: none; font-size: 15px; letter-spacing: .06em; }
+    .btn-call:hover { background: #4a3424; }
+    .text-link { display: inline-block; margin-top: 20px; font-size: 17px; color: var(--accent); text-decoration: none; }
+    .text-link:hover { text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
   <header>
     <div class="nav-inner">
-      <div class="site-title">Biblical<br>Counseling</div>
+      <div class="site-title">Biblical <br>Counseling</div>
       <nav>
         <a href="index.html" class="active">Home</a>
         <a href="blog.html">Blog</a>
-        <a href="recommended-resources.html">Recommended Resources</a>
+        <a href="recommended-resources.html">Resources</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -397,22 +405,21 @@
     <h2>What hope is there for my problems and questions?</h2>
     <p>
       In today's complex world, God's practical counsel is desperately needed.
-      There is tremendous hope in the fact that <strong>God has provided His Word,</strong>
+      There is tremendous hope in the fact that God has provided His Word,
       the Bible to give answers for your life's problems and questions. God says He has provided
       everything necessary for a person to know Him and to live in a way that pleases Him.
       <br><br>
       Therefore, the one who seeks after and follows God's answers for life can have
       great hope, contentment, and direction to handle all the pressures of life.
     </p>
-    <div class="verse-ref">2 Peter 1:3</div>
-    <br><br>
-    <a href="about.html" class="btn-outline">Learn More About Us</a>
+    <div class="verse-ref">&mdash; 2 Peter 1:3</div>
+    <a href="tel:6313681831" class="btn-call">Call Lou &middot; 631-368-1831</a>
   </section>
 
   <div class="tiles fade-in">
     <a class="tile" href="about.html">
-      <img src="LouSelfPict.jpeg" alt="About Us" />
-      <div class="tile-label"><span>About Us</span></div>
+      <img src="LouSelfPict.jpeg" alt="About Lou" />
+      <div class="tile-label"><span>About Lou</span></div>
     </a>
     <a class="tile" href="blog.html">
       <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80" alt="Blog" />
@@ -420,19 +427,18 @@
     </a>
     <a class="tile" href="recommended-resources.html">
       <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80" alt="Recommended Resources" />
-      <div class="tile-label"><span>Recommended Resources</span></div>
+      <div class="tile-label"><span>Resources</span></div>
     </a>
     <a class="tile" href="contact.html">
       <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=800&q=80" alt="Contact Me" />
-      <div class="tile-label"><span>Contact Me</span></div>
+      <div class="tile-label"><span>Contact</span></div>
     </a>
   </div>
 
   <section class="section-about fade-in">
     <div class="about-inner">
       <div class="about-text">
-        <h2>About Me</h2>
-        <h3>Lou Samaritano</h3>
+                <h3>Lou Samaritano</h3>
         <p>
           Lou is married to Tracey, and they have four children: Nicole, Patrick, Kate, and Anna.
           Lou and Tracey are natives of Long Island.
@@ -444,7 +450,7 @@
           <div class="credential">IABC — International Association of Biblical Counselors</div>
           <div class="credential">CABC — Commissioned Addictions Biblical Counselor</div>
         </div>
-        <a href="about.html" class="btn-outline">Learn More About Us</a>
+        <a href="about.html" class="text-link">More about Lou &rarr;</a>
       </div>
       <div class="about-photo">
         <img src="LouSelfPict.jpeg" alt="Lou Samaritano" />

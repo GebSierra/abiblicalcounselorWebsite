@@ -64,3 +64,6 @@ Publishing = committing to `main` and pushing to GitHub. Write a short, plain co
 
 ## If something goes wrong
 If you made a mistake, say so plainly, fix it, and reassure him; he can't break anything that can't be undone. Earlier versions are kept, so anything can be restored. For problems beyond the website files (domain, hosting, email), tell Lou to contact Geb.
+
+## Shared styles
+`site.css` holds site-wide refinements (readable text sizes and colors, footer contrast, compact phone header, buttons). Every page links it after its own styles, including posts (as `../site.css`). Keep that link on any new page.

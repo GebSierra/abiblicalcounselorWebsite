@@ -1,0 +1,75 @@
+/* Shared refinements — loaded after each page's own styles. Keep the calm, traditional feel. */
+:root { --mid: #3a3530; --muted: #6b6259; --accent: #7a5a2a; --link: #7a5a2a; }
+
+/* Readable body text */
+body { font-weight: 400; font-size: 18px; color: #2a2420; }
+.contact-info p, .resource-body p, .faq-item p, .bio-text p, .intro-inner p, .post p, .article p, .article li, .section-hope p, .about-text p { font-weight: 400 !important; color: var(--mid) !important; line-height: 1.75 !important; }
+@media (max-width: 640px) { body { font-size: 17px; } }
+
+/* Header: compact on phones */
+nav a { font-size: 13px; color: #4a3f35; }
+nav a:focus-visible, a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .nav-inner { padding: 14px 16px 12px !important; gap: 10px !important; }
+  .site-title { font-size: 26px !important; }
+  .site-title br { display: none; }
+  nav { gap: 6px 18px !important; }
+  nav a { font-size: 12px; letter-spacing: .1em; }
+}
+
+/* Hero bands: one rhythm */
+.page-hero { padding: 88px 24px !important; }
+@media (max-width: 640px) { .page-hero { padding: 56px 20px !important; } }
+
+/* Photos: no offset ghost frames, no shadows */
+.bio-photo::before, .about-photo::before { display: none !important; }
+.intro-logo img { box-shadow: none !important; }
+
+/* Quiet hierarchy */
+.credential { font-size: 16px !important; letter-spacing: 0 !important; line-height: 1.5 !important; color: var(--mid) !important; border-left: none !important; padding-left: 0 !important; }
+.credentials { gap: 6px !important; }
+.faq-item h3 { font-family: 'Cormorant Garamond', serif !important; font-size: 24px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #2a2420 !important; }
+.post time, .article time { font-size: 14px; color: var(--muted); }
+
+/* Buttons and links: larger, easier to tap */
+.btn-outline { font-size: 14px !important; letter-spacing: .1em !important; padding: 15px 36px !important; border-width: 1.5px !important; min-height: 48px; }
+.post a.more, .article .back { font-size: 17px !important; color: var(--link) !important; }
+.post a.more:hover, .post h2 a:hover { text-decoration: underline; }
+
+/* Footer: readable */
+footer .footer-links a { font-size: 13px !important; color: rgba(255,255,255,.78) !important; }
+footer .footer-links a:hover { color: var(--accent-light) !important; }
+footer small { font-size: 13px !important; color: rgba(255,255,255,.6) !important; }
+
+/* Reveal effects never hide content */
+.fade-in { opacity: 1 !important; transform: none !important; }
+
+.page-hero p { color: rgba(245,234,217,.8) !important; font-weight: 400 !important; }
+
+/* Round 2 */
+.article-arrow { display: none !important; }
+.article-link { flex-direction: column; align-items: flex-start !important; gap: 4px !important; min-height: 48px; }
+.article-title { font-size: 17px !important; font-weight: 400 !important; color: var(--mid) !important; text-decoration: underline; text-decoration-color: var(--accent-light); text-underline-offset: 4px; }
+.article-source { display: block !important; margin-left: 0 !important; font-size: 14px !important; color: var(--muted) !important; letter-spacing: 0 !important; }
+.bio-quote p { font-size: 22px !important; color: #3a3530 !important; line-height: 1.5 !important; }
+.bio-quote cite { font-size: 14px !important; color: var(--muted) !important; font-style: normal; }
+.contact-detail a { display: inline-block !important; }
+@media (max-width: 640px) {
+  nav a { font-size: 14px !important; padding: 12px 4px; }
+  nav { gap: 0 12px !important; }
+  footer .footer-links { gap: 4px 18px !important; }
+  footer .footer-links a { padding: 10px 2px; display: inline-block; }
+  .section-hope p { text-align: left; }
+}
+
+/* Round 3 */
+.bio-text p, .intro-inner p { font-size: 18px !important; line-height: 1.7 !important; }
+.contact-detail { border-bottom: none !important; }
+.contact-detail a { display: inline !important; border-bottom: none !important; text-decoration: underline; text-underline-offset: 3px; }
+.cta-section .btn-outline { background: #F5EFE4; color: #2a1d14 !important; border-color: #F5EFE4 !important; text-transform: none !important; letter-spacing: .04em !important; font-size: 15px !important; }
+.cta-section .btn-outline:hover { background: #fff; }
+@media (max-width: 420px) {
+  nav { gap: 0 9px !important; }
+  nav a { letter-spacing: .04em !important; font-size: 13px !important; }
+}
+nav a.active { border-bottom: none !important; text-decoration: underline; text-underline-offset: 4px; }

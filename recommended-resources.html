@@ -40,7 +40,7 @@
     .section-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
     .section-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--dark); margin-bottom: 40px; }
 
-    .resource-card { border-top: 1px solid var(--rule); padding: 28px 0; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+    .resource-card { border-top: 1px solid var(--rule); padding: 28px 0; display: grid; grid-template-columns: 1fr; gap: 0; align-items: start; }
     .resource-card:last-child { border-bottom: 1px solid var(--rule); }
     .resource-icon { width: 44px; height: 44px; border-radius: 2px; background: var(--cream); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
     .resource-icon svg { width: 20px; height: 20px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
@@ -76,16 +76,17 @@
       .article-source { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
   <header>
     <div class="nav-inner">
-      <a href="index.html" class="site-title">Biblical<br>Counseling</a>
+      <a href="index.html" class="site-title">Biblical <br>Counseling</a>
       <nav>
         <a href="index.html">Home</a>
         <a href="blog.html">Blog</a>
-        <a href="recommended-resources.html" class="active">Recommended Resources</a>
+        <a href="recommended-resources.html" class="active">Resources</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -104,9 +105,6 @@
       <div class="section-title">Trusted websites &amp; organizations</div>
 
       <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
         <div class="resource-body">
           <h3><a href="https://9marks.org" target="_blank" rel="noopener">9Marks — 9marks.org</a></h3>
           <p>A ministry dedicated to equipping church leaders with a biblical vision and practical resources for displaying God's glory to the nations through healthy churches.</p>
@@ -114,9 +112,6 @@
       </div>
 
       <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
         <div class="resource-body">
           <h3><a href="https://tgc.com" target="_blank" rel="noopener">The Gospel Coalition — TGC.com</a></h3>
           <p>TGC contains many great articles and resources for Christians seeking to understand and apply the gospel to every area of life.</p>
@@ -124,9 +119,6 @@
       </div>
 
       <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
         <div class="resource-body">
           <h3><a href="https://desiringgod.org" target="_blank" rel="noopener">Desiring God — desiringgod.org</a></h3>
           <p>"God is most glorified in us when we are most satisfied in Him." This ministry exists to help people everywhere understand and embrace this truth, making the glory of God and the goodness of joy the foundation of everything they do.</p>
