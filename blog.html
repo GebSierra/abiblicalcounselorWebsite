@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — Biblical Counseling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --dark: #1C1410;
+      --navy: #0F2044;
+      --mid: #4A3F35;
+      --muted: #8A7E74;
+      --rule: #DDD8D0;
+      --accent: #6B4E2A;
+      --accent-light: #C9A87A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--dark); font-weight: 300; font-size: 17px; }
+
+    header { background: var(--warm-white); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 20px 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .site-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 400; color: var(--dark); letter-spacing: 0.02em; line-height: 1.15; text-align: center; text-decoration: none; display: block; }
+    nav { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    nav a { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    nav a:hover, nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .page-hero { background: var(--dark); padding: 56px 24px; text-align: center; }
+    .page-hero .eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 14px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: #F5EAD9; line-height: 1.2; }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+
+    .bio-section { background: var(--warm-white); padding: 72px 24px; border-bottom: 1px solid var(--rule); }
+    .bio-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start; }
+    .bio-photo { position: relative; }
+    .bio-photo img { width: 100%; display: block; border-radius: 2px; filter: saturate(0.9); }
+    .bio-photo::before { content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px; border: 1px solid var(--accent-light); border-radius: 2px; opacity: 0.5; pointer-events: none; }
+    .bio-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--dark); margin-bottom: 6px; }
+    .bio-text .title-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; display: block; }
+    .bio-text p { font-size: 17px; line-height: 1.85; color: var(--mid); font-weight: 300; margin-bottom: 16px; }
+    .bio-quote { margin: 28px 0; padding: 18px 20px; border-left: 2px solid var(--accent-light); }
+    .bio-quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--dark); line-height: 1.5; margin-bottom: 8px; }
+    .bio-quote cite { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+    .credentials { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .credential { font-size: 14px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--accent-light); line-height: 1.5; }
+
+    .faq-section { background: var(--cream); padding: 72px 24px; }
+    .faq-inner { max-width: 680px; margin: 0 auto; }
+    .faq-inner .eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 700; }
+    .faq-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--dark); margin-bottom: 48px; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item { border-top: 1px solid var(--rule); padding: 28px 0; }
+    .faq-item:last-child { border-bottom: 1px solid var(--rule); }
+    .faq-item h3 { font-size: 13px; letter-spacing: 0.08em; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .faq-item p { font-size: 17px; line-height: 1.85; color: var(--mid); font-weight: 300; }
+    .faq-item a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-light); }
+    .faq-item a:hover { border-color: var(--accent); }
+
+    .cta-section { background: var(--dark); padding: 64px 24px; text-align: center; }
+    .cta-section p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: rgba(245,234,217,0.85); margin-bottom: 28px; }
+    .btn-outline { display: inline-block; padding: 13px 36px; border: 1px solid var(--accent-light); color: var(--accent-light); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; font-weight: 400; transition: background 0.2s, color 0.2s; }
+    .btn-outline:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .intro-section { background: var(--warm-white); padding: 72px 24px; border-bottom: 1px solid var(--rule); }
+    .intro-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+    .intro-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; margin-bottom: 20px; }
+    .intro-inner p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 16px; }
+    .intro-logo img { width: 100%; max-width: 300px; display: block; margin: 0 auto; box-shadow: 0 10px 30px rgba(15,32,68,0.18); }
+    @media (max-width: 640px) { .intro-inner { grid-template-columns: 1fr; gap: 36px; } .intro-logo { order: -1; } }
+
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 24px; text-align: center; }
+    .footer-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: rgba(255,255,255,0.85); font-weight: 400; margin-bottom: 16px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent-light); }
+    .footer-rule { width: 40px; height: 1px; background: rgba(255,255,255,0.15); margin: 0 auto 20px; }
+    footer small { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.06em; }
+
+    @media (max-width: 640px) {
+      .site-title { font-size: 30px; }
+      .page-hero h1 { font-size: 30px; }
+      .bio-inner { grid-template-columns: 1fr; gap: 36px; }
+      .bio-photo { order: -1; }
+      .bio-photo::before { display: none; }
+    }
+      .posts { max-width: 720px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px; }
+    .post { background: var(--warm-white); border: 1px solid var(--rule); border-top: 3px solid var(--accent-light); padding: 32px 36px; transition: box-shadow .2s, transform .2s; }
+    .post:hover { box-shadow: 0 10px 30px rgba(28,20,16,0.08); transform: translateY(-2px); }
+    .post time { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .post h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; margin: 8px 0 14px; line-height: 1.2; }
+    .post p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 18px; }
+    .post a.more { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-light); }
+    @media (max-width: 640px) { .post { padding: 24px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="site-title">Biblical<br>Counseling</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="recommended-resources.html">Recommended Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="eyebrow">Blog</div>
+    <h1>Thoughts on <em>God&rsquo;s Word</em> and life</h1>
+  </div>
+
+  <main class="posts">
+    <article class="post">
+      <time>October 17, 2017</time>
+      <h2>Living in Light of God&rsquo;s Amazing Grace</h2>
+      <p>Lou shares a sermon on Titus 2 about how God&rsquo;s grace shapes the way we live.</p>
+      <a class="more" href="http://www.cbcriverhead.org/sermons/living-in-the-light-of-gods-amazing-grace/" target="_blank" rel="noopener">Listen to the sermon &rarr;</a>
+    </article>
+    <article class="post">
+      <time>June 5, 2017</time>
+      <h2>Forgiveness</h2>
+      <p>Forgiveness never comes easy. Lou points readers to a helpful article on forgiveness by Pastor Luciano Cozzi, PhD.</p>
+      <a class="more" href="https://www.abiblicalcounselor.com/blog/forgiveness" target="_blank" rel="noopener">Read more &rarr;</a>
+    </article>
+    <article class="post">
+      <time>June 5, 2017</time>
+      <h2>Why Biblical Counseling?</h2>
+      <p>With so many kinds of therapy available, why choose a biblical counselor? Because God designed us, knows what we need, and has given us a Word that is sufficient for life&rsquo;s problems.</p>
+      <a class="more" href="https://www.abiblicalcounselor.com/blog/why-biblical-counseling" target="_blank" rel="noopener">Read more &rarr;</a>
+    </article>
+    <article class="post">
+      <time>May 19, 2017</time>
+      <h2>What Is Biblical Counseling?</h2>
+      <p>Is it the same as Christian counseling? Biblical counseling is discipleship &mdash; applying Scripture to sin and suffering and pointing people to God&rsquo;s perspective and solutions.</p>
+      <a class="more" href="https://www.abiblicalcounselor.com/blog/what-is-biblical-counseling" target="_blank" rel="noopener">Read more &rarr;</a>
+    </article>
+    <article class="post">
+      <time>May 15, 2017</time>
+      <h2>Contentment: A Key to Keeping Your Love Alive</h2>
+      <p>Lou recommends an article by April Motl on how contentment strengthens a marriage.</p>
+      <a class="more" href="http://www.crosswalk.com/family/marriage/contentment-a-key-to-keeping-your-love-alive-11602836.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+  </main>
+
+  <section class="cta-section">
+    <p>"God promises to help and bless those who follow His instructions in the Bible."</p>
+    <a href="contact.html" class="btn-outline">Get in Touch</a>
+  </section>
+
+  <footer>
+    <div class="footer-title">Biblical Counseling</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="recommended-resources.html">Resources</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-rule"></div>
+    <small>&copy; 2026 Lou Samaritano &mdash; All rights reserved</small>
+  </footer>
+
+</body>
+</html>

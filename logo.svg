@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Biblical Counseling — Louis Samaritano">
+  <rect width="320" height="320" fill="#0F2044"/>
+  <g transform="translate(160 112)">
+    <path d="M-26 -14 Q-13 -20 0 -13 L0 15 Q-13 8 -26 14 Z" fill="#C9A87A"/>
+    <path d="M26 -14 Q13 -20 0 -13 L0 15 Q13 8 26 14 Z" fill="#B8925E"/>
+    <path d="M-26 14 Q-13 8 0 15 Q13 8 26 14 L26 18 Q13 12 0 19 Q-13 12 -26 18 Z" fill="#8A6A3C"/>
+    <g stroke="#6B4E2A" stroke-width="1" opacity=".6"><path d="M-21 -8 L-5 -6 M-21 -2 L-5 0 M-21 4 L-5 6 M21 -8 L5 -6 M21 -2 L5 0 M21 4 L5 6"/></g>
+  </g>
+  <g font-family="'Cormorant Garamond', Georgia, serif" fill="#F5F1EA" text-anchor="middle">
+    <text x="160" y="182" font-size="38" letter-spacing="2">BIBLICAL</text>
+    <text x="160" y="202" font-size="13" font-family="Lato, Arial, sans-serif" letter-spacing="1">Louis Samaritano</text>
+    <text x="160" y="240" font-size="38" letter-spacing="2">COUNSELING</text>
+  </g>
+</svg>

@@ -170,7 +170,7 @@
     /* ── SECTION: NAV TILES ── */
     .tiles {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 2px;
       background: var(--rule);
       border-top: 2px solid var(--rule);
@@ -380,6 +380,7 @@
       <div class="site-title">Biblical<br>Counseling</div>
       <nav>
         <a href="index.html" class="active">Home</a>
+        <a href="blog.html">Blog</a>
         <a href="recommended-resources.html">Recommended Resources</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
@@ -412,6 +413,10 @@
     <a class="tile" href="about.html">
       <img src="LouSelfPict.jpeg" alt="About Us" />
       <div class="tile-label"><span>About Us</span></div>
+    </a>
+    <a class="tile" href="blog.html">
+      <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80" alt="Blog" />
+      <div class="tile-label"><span>Blog</span></div>
     </a>
     <a class="tile" href="recommended-resources.html">
       <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80" alt="Recommended Resources" />
@@ -459,6 +464,7 @@
     <div class="footer-title">Biblical Counseling</div>
     <div class="footer-links">
       <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
       <a href="recommended-resources.html">Resources</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
