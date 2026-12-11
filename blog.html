@@ -88,14 +88,17 @@
       .bio-photo { order: -1; }
       .bio-photo::before { display: none; }
     }
-      .posts { max-width: 720px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px; }
-    .post { background: var(--warm-white); border: 1px solid var(--rule); border-top: 3px solid var(--accent-light); padding: 32px 36px; transition: box-shadow .2s, transform .2s; }
-    .post:hover { box-shadow: 0 10px 30px rgba(28,20,16,0.08); transform: translateY(-2px); }
-    .post time { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .post h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; margin: 8px 0 14px; line-height: 1.2; }
-    .post p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 18px; }
-    .post a.more { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-light); }
-    @media (max-width: 640px) { .post { padding: 24px; } }
+      .posts { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+    .post { padding: 40px 0; border-bottom: 1px solid var(--rule); }
+    .post:first-child { padding-top: 0; }
+    .post:last-child { border-bottom: none; }
+    .post time { font-size: 14px; color: var(--muted); }
+    .post h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; margin: 4px 0 12px; line-height: 1.2; }
+    .post h2 a { color: var(--dark); text-decoration: none; }
+    .post h2 a:hover { color: var(--accent); }
+    .post p { font-size: 17px; line-height: 1.85; color: var(--mid); margin-bottom: 14px; }
+    .post a.more { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .post a.more:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -121,31 +124,31 @@
   <main class="posts">
     <article class="post">
       <time>October 17, 2017</time>
-      <h2>Living in Light of God&rsquo;s Amazing Grace</h2>
+      <h2><a href="http://www.cbcriverhead.org/sermons/living-in-the-light-of-gods-amazing-grace/" target="_blank" rel="noopener">Living in Light of God&rsquo;s Amazing Grace</a></h2>
       <p>Lou shares a sermon on Titus 2 about how God&rsquo;s grace shapes the way we live.</p>
       <a class="more" href="http://www.cbcriverhead.org/sermons/living-in-the-light-of-gods-amazing-grace/" target="_blank" rel="noopener">Listen to the sermon &rarr;</a>
     </article>
     <article class="post">
       <time>June 5, 2017</time>
-      <h2>Forgiveness</h2>
+      <h2><a href="https://www.abiblicalcounselor.com/blog/forgiveness" target="_blank" rel="noopener">Forgiveness</a></h2>
       <p>Forgiveness never comes easy. Lou points readers to a helpful article on forgiveness by Pastor Luciano Cozzi, PhD.</p>
       <a class="more" href="https://www.abiblicalcounselor.com/blog/forgiveness" target="_blank" rel="noopener">Read more &rarr;</a>
     </article>
     <article class="post">
       <time>June 5, 2017</time>
-      <h2>Why Biblical Counseling?</h2>
+      <h2><a href="https://www.abiblicalcounselor.com/blog/why-biblical-counseling" target="_blank" rel="noopener">Why Biblical Counseling?</a></h2>
       <p>With so many kinds of therapy available, why choose a biblical counselor? Because God designed us, knows what we need, and has given us a Word that is sufficient for life&rsquo;s problems.</p>
       <a class="more" href="https://www.abiblicalcounselor.com/blog/why-biblical-counseling" target="_blank" rel="noopener">Read more &rarr;</a>
     </article>
     <article class="post">
       <time>May 19, 2017</time>
-      <h2>What Is Biblical Counseling?</h2>
+      <h2><a href="https://www.abiblicalcounselor.com/blog/what-is-biblical-counseling" target="_blank" rel="noopener">What Is Biblical Counseling?</a></h2>
       <p>Is it the same as Christian counseling? Biblical counseling is discipleship &mdash; applying Scripture to sin and suffering and pointing people to God&rsquo;s perspective and solutions.</p>
       <a class="more" href="https://www.abiblicalcounselor.com/blog/what-is-biblical-counseling" target="_blank" rel="noopener">Read more &rarr;</a>
     </article>
     <article class="post">
       <time>May 15, 2017</time>
-      <h2>Contentment: A Key to Keeping Your Love Alive</h2>
+      <h2><a href="http://www.crosswalk.com/family/marriage/contentment-a-key-to-keeping-your-love-alive-11602836.html" target="_blank" rel="noopener">Contentment: A Key to Keeping Your Love Alive</a></h2>
       <p>Lou recommends an article by April Motl on how contentment strengthens a marriage.</p>
       <a class="more" href="http://www.crosswalk.com/family/marriage/contentment-a-key-to-keeping-your-love-alive-11602836.html" target="_blank" rel="noopener">Read the article &rarr;</a>
     </article>
