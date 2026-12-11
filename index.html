@@ -1,152 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lou Samaritano — Biblical Counseling, Sayville NY</title>
-  <meta name="description" content="Christ-centered biblical counseling with Lou Samaritano in Sayville, Long Island: marriage, anxiety, depression, addictions, grief and more.">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biblical Counseling — Lou Samaritano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: #F7F3EC; }
-    a { color: #7A2E2A; } a:hover { color: #5C201D; }
-    a:focus-visible { outline: 2px solid #7A2E2A; outline-offset: 3px; }
-    img { max-width: 100%; }
-    @media (max-width: 640px) {
-      h1 { font-size: 40px !important; }
-      h2 { font-size: 34px !important; }
-      section > div > p[style*="font-size: 40px"] { font-size: 28px !important; }
-      section[style*="max-width"], section > div[style*="max-width"] { padding-top: 48px !important; padding-bottom: 48px !important; }
-      header nav { gap: 0 18px !important; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --dark: #1C1410;
+      --navy: #0F2044;
+      --mid: #4A3F35;
+      --muted: #8A7E74;
+      --rule: #DDD8D0;
+      --accent: #6B4E2A;
+      --accent-light: #C9A87A;
     }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      font-weight: 300;
+      font-size: 17px;
+    }
+
+    /* ── NAV ── */
+    header {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 130%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      filter: brightness(0.72) saturate(0.85);
+      position: absolute;
+      top: 0;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.38) 100%);
+    }
+
+    /* ── SECTION: HOPE ── */
+    .section-hope {
+      background: var(--warm-white);
+      padding: 72px 24px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-hope h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.2;
+      max-width: 640px;
+      margin-left: auto; margin-right: auto;
+      color: #2a2420;
+      margin-bottom: 28px;
+    }
+
+    .section-hope p {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    .section-hope p strong {
+      font-weight: 400;
+      color: var(--dark);
+    }
+
+    .section-hope .verse-ref {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: #8a6a3a;
+      margin: -12px 0 36px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 13px 36px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 400;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── SECTION: NAV TILES ── */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--rule);
+      border-top: 2px solid var(--rule);
+      border-bottom: 2px solid var(--rule);
+    }
+
+    .tile {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.55) saturate(0.75);
+      transition: filter 0.4s, transform 0.5s;
+    }
+
+    .tile:hover img {
+      filter: brightness(0.42) saturate(0.65);
+      transform: scale(1.03);
+    }
+
+    .tile-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 400;
+    }
+
+    .tile-label span {
+      border-bottom: 1px solid rgba(255,255,255,0.45);
+      padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .tile:hover .tile-label span {
+      border-color: rgba(255,255,255,0.9);
+    }
+
+    /* ── SECTION: ABOUT ── */
+    .section-about {
+      background: var(--cream);
+      padding: 72px 24px;
+    }
+
+    .about-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .about-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    .credentials {
+      margin: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .credential {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent-light);
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%;
+      display: block;
+      border-radius: 2px;
+      filter: saturate(0.9);
+    }
+
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1px solid var(--accent-light);
+      border-radius: 2px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent-light); }
+
+    .footer-rule {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 0 auto 20px;
+    }
+
+    footer small {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .site-title { font-size: 30px; }
+      nav { gap: 18px; flex-wrap: wrap; justify-content: center; }
+      .hero { height: 200px; }
+      .section-hope h2 { font-size: 30px; }
+      .tiles { grid-template-columns: 1fr; }
+      .tile { height: 160px; }
+      .about-inner { grid-template-columns: 1fr; gap: 36px; }
+      .about-photo { order: -1; }
+      .about-photo::before { display: none; }
+    }
+      .btn-call { display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #2a1d14; color: #FAF3E6; text-decoration: none; font-size: 15px; letter-spacing: .06em; }
+    .btn-call:hover { background: #4a3424; }
+    .text-link { display: inline-block; margin-top: 20px; font-size: 17px; color: var(--accent); text-decoration: none; }
+    .text-link:hover { text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="palette.css">
 </head>
 <body>
-<div style="font-family: Lato, sans-serif; color: #2B2824; background: #F7F3EC; width: 100%">
 
-<header style="border-bottom: 1px solid #D9CFC0">
-<div style="max-width: 1120px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 14px">
-<img src="logo.svg" alt="" style="width: 48px; height: 48px">
-<span style="display: flex; flex-direction: column">
-<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; color: #2B2824; line-height: 1.1">Lou Samaritano</span>
-<span style="font-size: 14px; color: #6B5E52">Biblical Counseling · Sayville, NY</span>
-</span>
-</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center; font-size: 16px">
-<a href="index.html" style="color: #7A2E2A; text-decoration: none; padding: 12px 0">Home</a>
-<a href="blog.html" style="color: #2B2824; text-decoration: none; padding: 12px 0">Blog</a>
-<a href="recommended-resources.html" style="color: #2B2824; text-decoration: none; padding: 12px 0">Resources</a>
-<a href="about.html" style="color: #2B2824; text-decoration: none; padding: 12px 0">About</a>
-<a href="contact.html" style="color: #2B2824; text-decoration: none; padding: 12px 0">Contact</a>
-<a href="tel:6313681831" style="background: #1F2F4A; color: #F7F3EC; text-decoration: none; padding: 12px 20px; border-radius: 3px">Call 631-368-1831</a>
-</nav>
-</div>
-</header>
+  <header>
+    <div class="nav-inner">
+      <div class="site-title"><span class="wm-name">Lou Samaritano</span> <span class="wm-sub">Biblical Counseling &middot; Sayville</span></div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="recommended-resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<section id="top" style="max-width: 1120px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 480px; min-width: 0">
-<p style="margin: 0 0 18px; font-size: 16px; color: #7A2E2A; font-weight: 700">Christ-centered counseling on Long Island</p>
-<h1 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 64px; line-height: 1.05; color: #1F2F4A">What hope is there for my problems and questions?</h1>
-<p style="margin: 0 0 32px; font-size: 19px; line-height: 1.7; color: #3A332C; max-width: 560px">There is tremendous hope in the fact that God has provided His Word, the Bible, to give answers for your life's problems and questions. Lou walks with you, patiently and prayerfully, to find them.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="tel:6313681831" style="background: #1F2F4A; color: #F7F3EC; text-decoration: none; padding: 16px 28px; font-size: 17px; border-radius: 3px">Call Lou · 631-368-1831</a>
-<a href="about.html" style="color: #1F2F4A; text-decoration: none; padding: 15px 28px; font-size: 17px; border: 1.5px solid #1F2F4A; border-radius: 3px">Meet Lou</a>
-</div>
-</div>
-<figure style="flex: 1 1 360px; margin: 0; max-width: 440px">
-<img src="LouSelfPict.jpeg" alt="Lou Samaritano" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 4px">
-<figcaption style="margin-top: 12px; font-size: 15px; color: #6B5E52">Lou Samaritano, ACBC-certified biblical counselor</figcaption>
-</figure>
-</section>
+  <section class="hero">
+    <img src="PatfHandsOnBible.jpg" alt="Hands open in prayer" />
+    <div class="hero-overlay"></div>
+  </section>
 
-<section style="background: #1F2F4A; color: #F7F3EC">
-<div style="max-width: 920px; margin: 0 auto; padding: 88px 32px; text-align: center">
-<p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 40px; line-height: 1.3">“His divine power has given us everything we need for life and godliness.”</p>
-<p style="margin: 0; font-size: 16px; color: #C9D2E0; letter-spacing: .04em">2 Peter 1:3</p>
-</div>
-</section>
+  <section class="section-hope fade-in">
+    <h2>What hope is there for my problems and questions?</h2>
+    <p>
+      In today's complex world, God's practical counsel is desperately needed.
+      There is tremendous hope in the fact that God has provided His Word,
+      the Bible to give answers for your life's problems and questions. God says He has provided
+      everything necessary for a person to know Him and to live in a way that pleases Him.
+      <br><br>
+      Therefore, the one who seeks after and follows God's answers for life can have
+      great hope, contentment, and direction to handle all the pressures of life.
+    </p>
+    <div class="verse-ref">&mdash; 2 Peter 1:3</div>
+    <a href="tel:6313681831" class="btn-call">Call Lou &middot; 631-368-1831</a>
+  </section>
 
-<section id="help" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 72px">
-<h2 style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; color: #2B2824">Where Lou can help</h2>
-<p style="margin: 0 0 44px; font-size: 18px; color: #6B5E52; max-width: 620px">Individuals, couples and families, and caring support for pastors and missionaries.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 40px; border-top: 1px solid #D9CFC0">
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">01</span><span style="font-size: 18px">Marriage &amp; premarital</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">02</span><span style="font-size: 18px">Anxiety, fear &amp; phobia</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">03</span><span style="font-size: 18px">Depression</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">04</span><span style="font-size: 18px">Addictions</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">05</span><span style="font-size: 18px">Parenting</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">06</span><span style="font-size: 18px">Grief &amp; loss</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">07</span><span style="font-size: 18px">Aging concerns</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #D9CFC0"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; color: #7A2E2A">08</span><span style="font-size: 18px">Pastors &amp; missionaries</span></div>
-</div>
-</section>
+  <div class="tiles fade-in">
+    <a class="tile" href="about.html">
+      <img src="LouSelfPict.jpeg" alt="About Lou" />
+      <div class="tile-label"><span>About Lou</span></div>
+    </a>
+    <a class="tile" href="blog.html">
+      <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80" alt="Blog" />
+      <div class="tile-label"><span>Blog</span></div>
+    </a>
+    <a class="tile" href="recommended-resources.html">
+      <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80" alt="Recommended Resources" />
+      <div class="tile-label"><span>Resources</span></div>
+    </a>
+    <a class="tile" href="contact.html">
+      <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=800&q=80" alt="Contact Me" />
+      <div class="tile-label"><span>Contact</span></div>
+    </a>
+  </div>
 
-<section style="background: #EFE8DC">
-<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 1 1 280px">
-<h2 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.1">Getting started is simple</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3A332C">Sessions are 60–90 minutes in Lou's Sayville office, Monday through Saturday, day and evening.</p>
-</div>
-<ol style="flex: 2 1 520px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px">
-<li><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 48px; color: #7A2E2A; line-height: 1">1</p><p style="margin: 0 0 6px; font-weight: 700; font-size: 18px">Call or email</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">Reach Lou at 631-368-1831 or by email. Tell him a little about what's going on.</p></li>
-<li><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 48px; color: #7A2E2A; line-height: 1">2</p><p style="margin: 0 0 6px; font-weight: 700; font-size: 18px">Set a time</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">Pick a day or evening that works. Individual $95, marriage and family $120; sliding scale on request.</p></li>
-<li><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 48px; color: #7A2E2A; line-height: 1">3</p><p style="margin: 0 0 6px; font-weight: 700; font-size: 18px">Meet in Sayville</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">Come as you are. Lou will open God's Word with you and pray with you.</p></li>
-</ol>
-</div>
-</section>
+  <section class="section-about fade-in">
+    <div class="about-inner">
+      <div class="about-text">
+                <h3>Lou Samaritano</h3>
+        <p>
+          Lou is married to Tracey, and they have four children: Nicole, Patrick, Kate, and Anna.
+          Lou and Tracey are natives of Long Island.
+        </p>
+        <div class="credentials">
+          <div class="credential">Master of Arts in Pastoral Ministry</div>
+          <div class="credential">Doctorate in Counseling</div>
+          <div class="credential">ACBC — Association of Certified Biblical Counselors</div>
+          <div class="credential">IABC — International Association of Biblical Counselors</div>
+          <div class="credential">CABC — Commissioned Addictions Biblical Counselor</div>
+        </div>
+        <a href="about.html" class="text-link">More about Lou &rarr;</a>
+      </div>
+      <div class="about-photo">
+        <img src="LouSelfPict.jpeg" alt="Lou Samaritano" />
+      </div>
+    </div>
+  </section>
 
-<section id="about" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<img src="PatfHandsOnBible.jpg" alt="Hands folded in prayer over an open Bible" style="flex: 1 1 360px; max-width: 480px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; min-width: 0">
-<div style="flex: 999 1 420px; min-width: 0">
-<h2 style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px">Meet Lou</h2>
-<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.75; color: #3A332C">Lou is married to Tracey, and they have four children: Nicole, Patrick, Kate and Anna. Both are natives of Long Island. Since coming to Christ in 1997 he has served in music ministry, chaplaincy and pastoral ministry.</p>
-<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.75; color: #3A332C">He believes God's Word is sufficient for life and godliness, and he desires to help people live a joyful and fruitful life that pleases God.</p>
-<p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #6B5E52">Training &amp; certification</p>
-<p style="margin: 0 0 28px; font-size: 17px; line-height: 1.8; color: #2B2824">Doctorate in Counseling · M.A. in Pastoral Ministry · ACBC · IABC · CABC (Addictions)</p>
-<a href="about.html" style="font-size: 17px; color: #7A2E2A">Read Lou's story →</a>
-</div>
-</section>
+  <section class="fade-in" style="background: var(--warm-white); padding: 60px 24px; border-top: 1px solid var(--rule);">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A7E74; font-weight: 700; text-align: center; margin-bottom: 32px;">What People Are Saying</p>
+      <script src="https://elfsightcdn.com/platform.js" async></script>
+      <div class="elfsight-app-550e3be7-429a-42dc-a41e-8150747011a5" data-elfsight-app-lazy></div>
+    </div>
+  </section>
 
-<section style="border-top: 1px solid #D9CFC0; border-bottom: 1px solid #D9CFC0">
-<div style="max-width: 1000px; margin: 0 auto; padding: 80px 32px; text-align: center">
-<h2 style="margin: 0 0 32px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; color: #2B2824">What people are saying</h2>
-<script src="https://elfsightcdn.com/platform.js" async></script>
-<div class="elfsight-app-550e3be7-429a-42dc-a41e-8150747011a5" data-elfsight-app-lazy></div>
-</div>
-</section>
+  <footer>
+    <div class="footer-title">Biblical Counseling</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="recommended-resources.html">Resources</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-rule"></div>
+    <small>&copy; 2026 Lou Samaritano &mdash; All rights reserved</small>
+  </footer>
 
-<section id="blog" style="max-width: 1120px; margin: 0 auto; padding: 88px 32px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 36px">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px">From the blog</h2>
-<a href="blog.html" style="font-size: 17px">All posts →</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
-<a href="posts/what-is-biblical-counseling.html" style="text-decoration: none; color: inherit; border-top: 2px solid #1F2F4A; padding-top: 20px; display: block"><p style="margin: 0 0 8px; font-size: 14px; color: #6B5E52">May 19, 2017</p><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: #2B2824">What Is Biblical Counseling?</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">Is it the same as Christian counseling? At its roots, it is biblical discipleship.</p></a>
-<a href="posts/why-biblical-counseling.html" style="text-decoration: none; color: inherit; border-top: 2px solid #1F2F4A; padding-top: 20px; display: block"><p style="margin: 0 0 8px; font-size: 14px; color: #6B5E52">June 5, 2017</p><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: #2B2824">Why Biblical Counseling?</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">God created us and knows what is best for us.</p></a>
-<a href="posts/forgiveness.html" style="text-decoration: none; color: inherit; border-top: 2px solid #1F2F4A; padding-top: 20px; display: block"><p style="margin: 0 0 8px; font-size: 14px; color: #6B5E52">June 5, 2017</p><p style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: #2B2824">Forgiveness</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A332C">Forgiveness never comes easy, yet we can forgive. A study by Pastor Luciano Cozzi.</p></a>
-</div>
-</section>
-
-<footer style="background: #1F2F4A; color: #F7F3EC">
-<div style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
-<div style="flex: 1 1 280px">
-<p style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px">Lou Samaritano</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9D2E0">Biblical Counseling · Sayville, New York<br>By appointment, Monday–Saturday</p>
-</div>
-<div style="flex: 1 1 240px; font-size: 17px; line-height: 2">
-<a href="tel:6313681831" style="color: #F7F3EC; display: block">631-368-1831</a>
-<a href="mailto:abiblicalcounselor@gmail.com" style="color: #F7F3EC; display: block">abiblicalcounselor@gmail.com</a>
-</div>
-<nav style="flex: 1 1 200px; font-size: 17px; line-height: 2; display: flex; flex-direction: column"><a href="index.html" style="color: #F7F3EC">Home</a><a href="blog.html" style="color: #F7F3EC">Blog</a><a href="recommended-resources.html" style="color: #F7F3EC">Resources</a><a href="about.html" style="color: #F7F3EC">About</a><a href="contact.html" style="color: #F7F3EC">Contact</a></nav>
-<p style="flex: 1 1 100%; margin: 24px 0 0; padding-top: 24px; border-top: 1px solid rgba(247,243,236,.2); font-size: 14px; color: #C9D2E0">© 2026 Lou Samaritano</p>
-</div>
-</footer>
-
-</div>
+  <script>
+    const heroImg = document.querySelector('.hero img');
+    window.addEventListener('scroll', () => {
+      if (heroImg) heroImg.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
